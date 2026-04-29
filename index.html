@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explore Maluku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ocean:    #0e4f7a;
+      --sea:      #1a7aad;
+      --sky:      #5bb8e8;
+      --foam:     #d6eef8;
+      --sand:     #f5ede0;
+      --cream:    #fdf8f3;
+      --warm:     #e8c99a;
+      --accent:   #e07b39;
+      --dark:     #0b2e45;
+      --text:     #2c4a5e;
+      --light:    #ffffff;
+      --card-bg:  #ffffff;
+      --radius:   16px;
+      --shadow:   0 8px 32px rgba(14,79,122,.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ─────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      transition: background .4s, box-shadow .4s;
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 2px 20px rgba(14,79,122,.08);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem; font-weight: 700;
+      color: var(--light); letter-spacing: .5px;
+      text-decoration: none; transition: color .3s;
+    }
+    nav.scrolled .nav-logo { color: var(--ocean); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .9rem; font-weight: 500;
+      color: rgba(255,255,255,.9); letter-spacing: .5px;
+      position: relative; padding-bottom: 4px; transition: color .3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--warm);
+      transition: width .3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    nav.scrolled .nav-links a { color: var(--text); }
+    nav.scrolled .nav-links a::after { background: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent); color: var(--light) !important;
+      padding: 8px 22px; border-radius: 50px;
+      transition: transform .2s, box-shadow .2s !important;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(224,123,57,.4); }
+    .nav-cta::after { display: none !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--light); border-radius: 2px; transition: .3s; }
+    nav.scrolled .hamburger span { background: var(--ocean); }
+
+    /* ── HERO ─────────────────────────────────── */
+    #home {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(10,40,70,.55) 0%, rgba(10,40,70,.2) 60%, transparent 100%),
+        url('https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1400&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      padding: 0 6%; position: relative;
+    }
+    .hero-content {
+      max-width: 640px;
+      animation: fadeUp .9s ease both;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      backdrop-filter: blur(8px);
+      color: var(--warm); border: 1px solid rgba(255,255,255,.25);
+      padding: 6px 16px; border-radius: 50px;
+      font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700; line-height: 1.05;
+      color: var(--light); margin-bottom: 20px;
+    }
+    .hero-title span { color: var(--warm); }
+    .hero-sub {
+      font-size: 1.05rem; font-weight: 300;
+      color: rgba(255,255,255,.85); line-height: 1.7;
+      margin-bottom: 36px; max-width: 480px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 32px; border-radius: 50px; font-size: .9rem;
+      font-weight: 500; cursor: pointer; border: none;
+      text-decoration: none; display: inline-block;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      background: var(--accent); color: var(--light);
+      box-shadow: 0 6px 24px rgba(224,123,57,.4);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 30px rgba(224,123,57,.5); }
+    .btn-outline {
+      background: transparent; color: var(--light);
+      border: 2px solid rgba(255,255,255,.6);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,.6); font-size: .75rem; letter-spacing: 1px;
+    }
+    .hero-scroll-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255,255,255,.5);
+      animation: bounce 1.6s infinite;
+    }
+
+    /* ── STATS BAR ───────────────────────────── */
+    .stats-bar {
+      background: var(--ocean);
+      padding: 28px 6%;
+      display: flex; justify-content: center; gap: 5%;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; color: var(--light); }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--warm); line-height: 1;
+    }
+    .stat-label { font-size: .78rem; letter-spacing: 1px; opacity: .75; margin-top: 4px; }
+
+    /* ── SECTIONS ───────────────────────────── */
+    section { padding: 90px 6%; }
+
+    .section-label {
+      font-size: .75rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--accent); font-weight: 500; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--dark); line-height: 1.2; margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: .95rem; color: var(--text); line-height: 1.7;
+      max-width: 520px; opacity: .8;
+    }
+    .section-head { margin-bottom: 52px; }
+
+    /* ── DESTINATION CARDS ──────────────────── */
+    #destinations { background: var(--sand); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .3s, box-shadow .3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 48px rgba(14,79,122,.18);
+    }
+    .card-img {
+      width: 100%; height: 210px;
+      object-fit: cover; display: block;
+      transition: transform .5s;
+    }
+    .card:hover .card-img { transform: scale(1.06); }
+    .card-img-wrap { overflow: hidden; }
+
+    .card-body { padding: 22px 22px 24px; }
+    .card-category {
+      font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--sea); font-weight: 500; margin-bottom: 8px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: .86rem; color: var(--text);
+      line-height: 1.65; opacity: .8; margin-bottom: 18px;
+    }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .card-rating { display: flex; align-items: center; gap: 5px; font-size: .83rem; color: var(--text); }
+    .stars { color: #f5a623; letter-spacing: -1px; }
+    .card-link {
+      font-size: .82rem; font-weight: 500; color: var(--accent);
+      text-decoration: none; display: flex; align-items: center; gap: 4px;
+      transition: gap .2s;
+    }
+    .card-link:hover { gap: 8px; }
+
+    /* ── BOOKING ────────────────────────────── */
+    #booking {
+      background: linear-gradient(135deg, var(--ocean) 0%, var(--sea) 100%);
+      position: relative; overflow: hidden;
+    }
+    #booking::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 380px; height: 380px; border-radius: 50%;
+      background: rgba(255,255,255,.05); pointer-events: none;
+    }
+    #booking::after {
+      content: '';
+      position: absolute; bottom: -100px; left: -60px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(255,255,255,.04); pointer-events: none;
+    }
+    #booking .section-label { color: var(--warm); }
+    #booking .section-title { color: var(--light); }
+    #booking .section-sub { color: rgba(255,255,255,.75); }
+
+    .booking-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center; position: relative;
+    }
+    .booking-info-list { margin-top: 32px; display: flex; flex-direction: column; gap: 18px; }
+    .booking-info-item {
+      display: flex; align-items: center; gap: 14px;
+      color: rgba(255,255,255,.85); font-size: .9rem;
+    }
+    .info-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+
+    .booking-form {
+      background: var(--light);
+      border-radius: 20px; padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    }
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 28px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-size: .8rem; font-weight: 500;
+      letter-spacing: .5px; color: var(--text); margin-bottom: 7px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 13px 16px;
+      border: 1.5px solid #e2ecf4; border-radius: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: .9rem;
+      color: var(--dark); background: #f7fbff;
+      outline: none; transition: border-color .25s, box-shadow .25s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--sea);
+      box-shadow: 0 0 0 3px rgba(91,184,232,.18);
+      background: #fff;
+    }
+    .form-group textarea { resize: none; height: 88px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .btn-form {
+      width: 100%; padding: 15px;
+      background: var(--accent); color: var(--light);
+      border: none; border-radius: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 500;
+      cursor: pointer; transition: background .25s, transform .2s, box-shadow .2s;
+      margin-top: 4px;
+    }
+    .btn-form:hover {
+      background: #c8662a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(224,123,57,.35);
+    }
+
+    /* ── SUCCESS TOAST ──────────────────────── */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--ocean); color: var(--light);
+      padding: 14px 28px; border-radius: 50px;
+      font-size: .88rem; font-weight: 500;
+      box-shadow: 0 8px 30px rgba(0,0,0,.2);
+      z-index: 999; opacity: 0;
+      transition: transform .4s, opacity .4s;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ── FOOTER ─────────────────────────────── */
+    footer {
+      background: var(--dark);
+      padding: 50px 6% 30px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--light); margin-bottom: 10px;
+    }
+    .footer-logo span { color: var(--warm); }
+    .footer-tagline { font-size: .85rem; color: rgba(255,255,255,.5); margin-bottom: 30px; }
+    .footer-links {
+      display: flex; justify-content: center; gap: 30px;
+      list-style: none; margin-bottom: 30px;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,.6); text-decoration: none; font-size: .85rem;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--warm); }
+    .footer-copy { font-size: .78rem; color: rgba(255,255,255,.3); }
+
+    /* ── ANIMATIONS ─────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 860px) {
+      .booking-wrapper { grid-template-columns: 1fr; gap: 36px; }
+      .booking-form { padding: 30px 24px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; flex-direction: column; background: var(--light); position: absolute; top: 100%; left: 0; right: 0; padding: 20px 6%; box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .nav-links a { color: var(--text); font-size: 1rem; }
+      .hamburger { display: flex; }
+      .hero-btns { flex-direction: column; }
+      .btn { text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 60px 5%; }
+      .stats-bar { gap: 6%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">✦ Explore Maluku</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-tag">✦ Kepulauan Rempah & Surga Bahari</div>
+    <h1 class="hero-title">
+      Discover the<br/><span>Hidden</span> Gems<br/>of Maluku
+    </h1>
+    <p class="hero-sub">
+      Jelajahi pantai kristal, pulau-pulau eksotis, dan kekayaan budaya yang tersembunyi di ujung timur Nusantara.
+    </p>
+    <div class="hero-btns">
+      <a href="#destinations" class="btn btn-primary">Jelajahi Sekarang →</a>
+      <a href="#booking" class="btn btn-outline">Pesan Perjalanan</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-dot"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat reveal">
+    <div class="stat-num">1,340+</div>
+    <div class="stat-label">Pulau Eksotis</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">45+</div>
+    <div class="stat-label">Destinasi Wisata</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">12K+</div>
+    <div class="stat-label">Wisatawan / Tahun</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">Rating Wisatawan</div>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-head reveal">
+    <p class="section-label">✦ Destinasi Pilihan</p>
+    <h2 class="section-title">Keindahan yang Menanti<br/>di Setiap Sudut</h2>
+    <p class="section-sub">Dari pantai berpasir putih hingga gunung berapi yang megah — Maluku menyimpan pesona yang tak tertandingi.</p>
+  </div>
+  <div class="cards-grid" id="cardsGrid"></div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-wrapper">
+    <div class="reveal">
+      <p class="section-label">✦ Pesan Perjalanan</p>
+      <h2 class="section-title">Rencanakan Liburan<br/>Impian Anda</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.75)">
+        Kami siap membantu mewujudkan pengalaman wisata terbaik di Maluku. Isi formulir dan kami akan segera menghubungi Anda.
+      </p>
+      <div class="booking-info-list">
+        <div class="booking-info-item">
+          <div class="info-icon">🗺️</div>
+          <span>Panduan wisata lokal berpengalaman</span>
+        </div>
+        <div class="booking-info-item">
+          <div class="info-icon">🤿</div>
+          <span>Paket snorkeling & diving eksklusif</span>
+        </div>
+        <div class="booking-info-item">
+          <div class="info-icon">🏨</div>
+          <span>Akomodasi nyaman & terjangkau</span>
+        </div>
+        <div class="booking-info-item">
+          <div class="info-icon">✈️</div>
+          <span>Layanan transfer bandara</span>
+        </div>
+      </div>
+    </div>
+    <div class="booking-form reveal" id="bookingForm">
+      <p class="form-title">Form Pemesanan</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="fName" placeholder="Nama Anda"/>
+        </div>
+        <div class="form-group">
+          <label>Nomor HP</label>
+          <input type="tel" id="fPhone" placeholder="+62 8xx"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Alamat Email</label>
+        <input type="email" id="fEmail" placeholder="email@contoh.com"/>
+      </div>
+      <div class="form-group">
+        <label>Pilih Destinasi</label>
+        <select id="fDest">
+          <option value="">-- Pilih Destinasi --</option>
+          <option>Pantai Ora – Seram</option>
+          <option>Banda Neira – Kepulauan Banda</option>
+          <option>Pulau Ay – Maluku Tengah</option>
+          <option>Gunung Api – Banda</option>
+          <option>Pantai Natsepa – Ambon</option>
+          <option>Pulau Rhun – Banda</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tanggal Keberangkatan</label>
+          <input type="date" id="fDate"/>
+        </div>
+        <div class="form-group">
+          <label>Jumlah Peserta</label>
+          <input type="number" id="fPax" placeholder="1" min="1" max="50"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Catatan Tambahan</label>
+        <textarea id="fNote" placeholder="Permintaan khusus, alergi, dll."></textarea>
+      </div>
+      <button class="btn-form" id="submitBtn">Kirim Pemesanan ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Explore <span>Maluku</span></div>
+  <p class="footer-tagline">Surga Tersembunyi di Timur Nusantara ✦</p>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#booking">Booking</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Explore Maluku · Dibuat untuk Tugas Kuliah SDLC</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Pemesanan berhasil dikirim! Kami akan segera menghubungi Anda.</div>
+
+<script>
+  /* ── Destinations Data ── */
+  const destinations = [
+    {
+      img: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600&q=80',
+      cat: 'Pantai Eksotis',
+      title: 'Pantai Ora',
+      desc: 'Laguna tersembunyi di Pulau Seram dengan air biru kristal dan bungalow di atas laut yang memukau.',
+      rating: '4.9', reviews: '312',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=600&q=80',
+      cat: 'Sejarah & Alam',
+      title: 'Banda Neira',
+      desc: 'Kota rempah bersejarah dikelilingi gunung api, benteng kolonial, dan laut yang kaya biota.',
+      rating: '4.8', reviews: '256',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80',
+      cat: 'Selam & Snorkeling',
+      title: 'Pulau Ay',
+      desc: 'Surga bawah laut dengan terumbu karang tak tersentuh dan kejernihan air hingga 30 meter.',
+      rating: '4.9', reviews: '189',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',
+      cat: 'Gunung & Petualangan',
+      title: 'Gunung Api Banda',
+      desc: 'Trekking ke kawah aktif dengan pemandangan Kepulauan Banda yang menakjubkan dari puncaknya.',
+      rating: '4.7', reviews: '143',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
+      cat: 'Pantai Lokal',
+      title: 'Pantai Natsepa',
+      desc: 'Pantai ikonik di Ambon yang terkenal dengan rujak buah segar dan pasir putih bersih.',
+      rating: '4.6', reviews: '408',
+    },
+    {
+      img: 'https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=600&q=80',
+      cat: 'Pulau Terpencil',
+      title: 'Pulau Rhun',
+      desc: 'Pulau pala bersejarah yang pernah diperdagangkan dengan Manhattan — kini surga tenang yang terlupakan.',
+      rating: '4.8', reviews: '97',
+    },
+  ];
+
+  const grid = document.getElementById('cardsGrid');
+  destinations.forEach((d, i) => {
+    grid.innerHTML += `
+      <div class="card reveal" style="transition-delay:${i * 80}ms">
+        <div class="card-img-wrap">
+          <img class="card-img" src="${d.img}" alt="${d.title}" loading="lazy"/>
+        </div>
+        <div class="card-body">
+          <p class="card-category">${d.cat}</p>
+          <h3 class="card-title">${d.title}</h3>
+          <p class="card-desc">${d.desc}</p>
+          <div class="card-footer">
+            <div class="card-rating">
+              <span class="stars">★★★★★</span>
+              <span>${d.rating} (${d.reviews} ulasan)</span>
+            </div>
+            <a href="#booking" class="card-link">Pesan <span>→</span></a>
+          </div>
+        </div>
+      </div>`;
+  });
+
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── Navbar scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  /* ── Hamburger ── */
+  const ham = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  ham.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  /* ── Form submit ── */
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const name = document.getElementById('fName').value.trim();
+    const dest = document.getElementById('fDest').value;
+    const email = document.getElementById('fEmail').value.trim();
+
+    if (!name || !dest || !email) {
+      alert('Mohon lengkapi nama, email, dan destinasi terlebih dahulu.');
+      return;
+    }
+
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+
+    // Reset form
+    ['fName','fPhone','fEmail','fDest','fDate','fPax','fNote'].forEach(id => {
+      const el = document.getElementById(id);
+      el.value = '';
+    });
+  });
+
+  /* ── Set min date for date input ── */
+  const dateInput = document.getElementById('fDate');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+</script>
+</body>
+</html>
